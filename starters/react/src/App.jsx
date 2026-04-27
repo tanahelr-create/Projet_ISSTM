@@ -7,10 +7,19 @@ function App() {
   const [selectedCategory, setSelectedCategory] = useState('Tous');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [isDark, setIsDark] = useState(false);
 
   // Récupération des données
   useEffect(() => {
     // Utilisation d'AbortController pour éviter les fuites de mémoire si le composant est démonté
+    if (isDark) {
+      document.documentElement.setAttribute('data-theme','dark');
+
+    }else{
+      document.documentElement.removeAttribute('data-theme');
+    }
+  }, [isDark]);
+  useEffect(()=>{ 
     const controller = new AbortController();
 
     fetch('http://localhost:3000/api/glossary', { signal: controller.signal })
@@ -72,7 +81,10 @@ function App() {
   return (
     <div className="container">
       <header>
-        <h1>Glossaire Fullstack</h1>
+       
+        <button ClassName="theme-toggle" onClick={() => setIsDark(!isDark)}>
+          {isDark ? '☀️' : '🌙'}
+        </button><h1>Glossaire Fullstack</h1>
         <p className="subtitle">L'outil de révision de la <strong>Team_JS</strong> (Licence 3)</p>
       </header>
 
