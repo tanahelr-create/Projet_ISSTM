@@ -11,13 +11,17 @@ function App() {
 
   // Récupération des données
   useEffect(() => {
-    // Utilisation d'AbortController pour éviter les fuites de mémoire si le composant est démonté
-    if (isDark) {
-      document.documentElement.setAttribute('data-theme','dark');
+   document.body.className = isDark ? 'dark' : 'light';
+  },[isDark]);
+  useEffect(() => {
+  const savedTheme = localStorage.getItem('theme');
+  if (savedTheme) {
+    setIsDark(savedTheme === 'dark');
+  }
+  }, []);
 
-    }else{
-      document.documentElement.removeAttribute('data-theme');
-    }
+  useEffect(() => {
+  localStorage.setItem('theme', isDark ? 'dark' : 'light');
   }, [isDark]);
   useEffect(()=>{ 
     const controller = new AbortController();
@@ -42,7 +46,9 @@ function App() {
 
     return () => controller.abort();
   }, []);
-
+  const toggleTheme = () => {
+    setIsDark(prev => !prev);
+  };
   // Extraire les catégories uniques de manière dynamique
   const categories = useMemo(() => {
     const uniqueCategories = new Set(glossaryTerms.map(t => t.category));
@@ -81,11 +87,17 @@ function App() {
   return (
     <div className="container">
       <header>
+         <label className="switch">
+          <input type="checkbox"
+          checked={isDark}
+          onChange={toggleTheme}
+          />
+          <span className="slider"></span>
+        </label>
+        <h1 className="main-title">Glossaire Fullstack</h1>
+        <p className="sub-title">L'outil de révision de la Team_JS (Licence 3)</p>
        
-        <button ClassName="theme-toggle" onClick={() => setIsDark(!isDark)}>
-          {isDark ? '☀️' : '🌙'}
-        </button><h1>Glossaire Fullstack</h1>
-        <p className="subtitle">L'outil de révision de la <strong>Team_JS</strong> (Licence 3)</p>
+        
       </header>
 
       <section className="filters">

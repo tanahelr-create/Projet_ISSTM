@@ -45,5 +45,12 @@
     "word": "CORS",
     "definition": "Cross-Origin Resource Sharing : un mécanisme de sécurité pour autoriser les requêtes entre domaines différents.",
     "category": "Backend"
-  }
+ },
+ {
+  "id": "9",
+  "word": "FRAMEWORK",
+  "definition": "un framework est un ensemble de composants logiciels réutilisables qui permettent de développer de nouvelles applications plus efficacement.",
+  "category": "Général"
+ }
+
 ]
