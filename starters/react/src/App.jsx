@@ -1,12 +1,13 @@
 import { useState, useEffect, useMemo } from 'react'; // Correction : minuscule ici
 import './App.css';
 
+
 function App() {
-  const [glossaryTerms, setGlossaryTerms] = useState([]);
+  const [glossaryTerms, setGlossaryTerms] = useState([]); 
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('Tous');
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState(null); 
   const [isDark, setIsDark] = useState(false);
 
   // Récupération des données
@@ -86,7 +87,7 @@ function App() {
 
   return (
     <div className="container">
-      <header>
+      <header className='tete'>
          <label className="switch">
           <input type="checkbox"
           checked={isDark}
@@ -97,10 +98,7 @@ function App() {
         <h1 className="main-title">Glossaire Fullstack</h1>
         <p className="sub-title">L'outil de révision de la Team_JS (Licence 3)</p>
        
-        
-      </header>
-
-      <section className="filters">
+             <section className="filters">
         <input
           type="text"
           placeholder="Un concept en tête ? Tapez-le ici..."
@@ -121,6 +119,10 @@ function App() {
           ))}
         </div>
       </section>
+        
+      </header>
+
+
 
       <main className="glossary-grid">
         {filteredTerms.length > 0 ? (

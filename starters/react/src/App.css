@@ -35,17 +35,44 @@ h1 {
   color: #646cff;
 }
 
+header{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: var(--bg);
+  padding: 15px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+main{
+  margin-top: 250px;
+}
+
 .subtitle {
   color: #888;
   margin-bottom: 2rem;
 }
 
 .filters {
-  display: flex;
+ /*isplay: flex;
   flex-direction: column;
   gap: 1.5rem;
   margin-bottom: 3rem;
+  position: sticky;
+  top:80px;
+  z-index:1000;
+  width: 100%;
+  left: 0;
+  background: var(--bg);
+  padding: 15px 20px;*/
+  width: 100%;
+  max-width: 700px;
 }
+
 .filter-btn {
   padding: 8px 16px;
   border-radius: 20px;
@@ -64,12 +91,23 @@ h1 {
   background: var(--card);
   color: var(--text);
   border: 1px solid var(--border);
+  font-size: 18px;
+  padding: 12px 24px;
+  border-radius: 30px;
+  width: 100%;
+  max-width: 500px;
+  outline: none;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  transition: border-color 0.2s, box-shadow 0.2s;
+
 }
 
+
 .category-chips {
-  display: flex;
-  gap: 10px;
+  display: inline-block;
+  gap: 30px;
   flex-wrap: wrap;
+  margin-top: 20px;
 }
 
 .chip {
@@ -95,6 +133,7 @@ h1 {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 20px;
+  padding-top: 10px;
 }
 
 .card {
@@ -199,9 +238,9 @@ h1 {
   transition: 0.3s;
 }
 
-input:checked + .slider {
+/*input:checked + .slider {
   background: #6366f1;
-}
+}*/
 
 input:checked + .slider::before {
   transform: translateX(30px);
